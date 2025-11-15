@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tribute — N. R. Narayana Murthy</title>
+  <meta name="description" content="Tribute to N. R. Narayana Murthy — founder of Infosys. Dark theme, full-screen hero, biography, awards, company, philanthropy and timeline." />
+
+  <style>
+    :root{
+      --bg:#020617;             /* page background */
+      --card:#0b1120;           /* card background */
+      --accent:#38bdf8;         /* cyan accent */
+      --accent-2:#22d3ee;       /* lighter accent */
+      --muted:#9ca3af;          /* muted text */
+      --text:#e5e7eb;           /* normal text */
+      --border-soft:#1f2937;
+      --maxw:1160px;
+      --radius:14px;
+      --gap:1rem;
+      --glass-alpha:0.18;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: radial-gradient(circle at top, #0f172a 0, var(--bg) 48%, #020617 100%);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      line-height:1.55;
+      font-size:16px;
+    }
+    a{color:var(--accent);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .wrap{max-width:var(--maxw);margin:0 auto;padding:1rem}
+
+    .site-header{
+      position:sticky;top:0;z-index:80;
+      background: rgba(15,23,42,0.86);
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid rgba(148,163,184,0.1);
+    }
+    .header-inner{
+      display:flex;align-items:center;justify-content:space-between;
+      gap:1rem;padding:0.6rem 1rem;
+    }
+    .brand h1{
+      margin:0;font-size:1.05rem;color:var(--accent);letter-spacing:0.2px;
+    }
+    .brand p{margin:0;font-size:0.86rem;color:var(--muted)}
+    nav{display:flex;gap:0.6rem;align-items:center}
+    nav a{padding:8px 10px;border-radius:999px;font-weight:500;color:var(--text);background:transparent;border:1px solid transparent;transition:background .2s ease,border-color .2s ease,transform .2s ease}
+    nav a:hover{background:rgba(15,23,42,0.85);border-color:rgba(148,163,184,0.4);transform:translateY(-1px)}
+    nav a:focus{outline:2px solid rgba(56,189,248,0.45);outline-offset:3px}
+
+    .hero{
+      min-height:100vh;
+      display:flex;align-items:center;justify-content:center;
+      padding:2.6rem 1rem 2rem;position:relative;overflow:hidden;
+      background-image:
+        radial-gradient(circle at top, rgba(56,189,248,0.30), transparent 55%),
+        linear-gradient(180deg, rgba(15,23,42,0.92), rgba(15,23,42,0.96)),
+        url("imag2.jpg");
+      background-size:cover;background-position:center;background-blend-mode:overlay;
+    }
+
+    .hero-inner{
+      display:grid;grid-template-columns:1fr;gap:1rem;width:100%;max-width:980px;
+      padding:1.6rem;border-radius:20px;background:rgba(15,23,42,var(--glass-alpha));
+      border:1px solid rgba(148,163,184,0.35);box-shadow:0 22px 60px rgba(0,0,0,0.7);
+      backdrop-filter:blur(14px);text-align:center;
+      /* initial (for pop-in) */
+      opacity:0; transform: translateY(12px) scale(.99);
+      transition: transform .56s cubic-bezier(.2,.9,.2,1), opacity .42s ease;
+      will-change: transform, opacity;
+    }
+    /* respect reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      .hero-inner{transition:none;opacity:1;transform:none}
+    }
+    /* final visible state */
+    .hero-inner.is-visible{opacity:1;transform:none}
+
+    .hero h2{margin:0;font-size:2.2rem;font-weight:800;color:#f9fafb;text-shadow:0 10px 35px rgba(0,0,0,0.8);letter-spacing:0.02em}
+    .hero .who{margin-top:0.7rem;font-size:1.05rem;font-weight:600;color:#d1d5db;max-width:46ch;margin-left:auto;margin-right:auto}
+    .quote{margin-top:1rem;padding:0.95rem 1.1rem;border-radius:12px;border-left:4px solid var(--accent-2);background:linear-gradient(90deg,rgba(15,23,42,0.9),rgba(15,23,42,0.75));color:#e5f3ff;font-style:italic;max-width:76ch;margin-left:auto;margin-right:auto;box-shadow:0 16px 40px rgba(0,0,0,0.7)}
+    .hero .btn{display:inline-block;margin-top:1.35rem;padding:10px 18px;border-radius:999px;background:linear-gradient(135deg,var(--accent-2),var(--accent));color:#020617;font-weight:800;border:none;box-shadow:0 16px 40px rgba(8,47,73,0.9)}
+
+    .scroll-down{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;display:flex;flex-direction:column;align-items:center;color:#e5e7eb;gap:8px;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.12em}
+    .arrow{width:26px;height:26px;border-bottom:3px solid #e5e7eb;border-right:3px solid #e5e7eb;transform:rotate(45deg);animation:bounce 1.5s infinite}
+    @keyframes bounce{0%,100%{transform:translateY(0) rotate(45deg)}50%{transform:translateY(9px) rotate(45deg)}}
+
+  
+    main.content{margin-top:1.25rem;padding:1rem}
+    .card{background:var(--card);padding:1.1rem;border-radius:12px;box-shadow:0 16px 40px rgba(0,0,0,0.55);margin-bottom:1rem;border:1px solid var(--border-soft)}
+    h3{margin-top:0;color:#f9fafb;font-size:1.1rem;letter-spacing:0.02em}
+    p.small{color:var(--muted);margin:0.5rem 0}
+    ul.clean{margin:0.4rem 0 0 1.1rem;padding:0;color:var(--text)}
+    li{margin:0.35rem 0}
+    .two-col{display:grid;grid-template-columns:2fr 1fr;gap:1rem;align-items:flex-start}
+    .muted{color:var(--muted)}
+
+    .about-wrap{display:flex;gap:1rem;align-items:flex-start;flex-wrap:wrap}
+    .bio-portrait{min-width:160px;width:180px;height:180px;border-radius:12px;overflow:hidden;border:2px solid rgba(148,163,184,0.5);box-shadow:0 16px 40px rgba(0,0,0,0.6);flex-shrink:0;background:radial-gradient(circle at 0 0,#1d4ed8,transparent 55%)}
+    .bio-portrait img{width:100%;height:100%;object-fit:cover;display:block}
+    .bio-text{flex:1;min-width:220px}
+
+    .awards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;margin-top:0.6rem}
+    .award-card{position:relative;padding:1rem;border-radius:12px;background:radial-gradient(circle at 0 0,#0ea5e9 0,#0f172a 45%,#020617 100%);box-shadow:0 18px 48px rgba(0,0,0,0.9);overflow:hidden;border:1px solid rgba(148,163,184,0.5);transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease}
+    .award-card:hover{transform:translateY(-6px) scale(1.01);box-shadow:0 26px 80px rgba(0,0,0,0.95);border-color:rgba(56,189,248,0.8)}
+    .ribbon{position:absolute;top:12px;right:-34px;transform:rotate(45deg);background:linear-gradient(90deg,var(--accent-2),var(--accent));color:#020617;padding:6px 54px;font-weight:800;font-size:.8rem;box-shadow:0 8px 28px rgba(0,0,0,0.9)}
+    .award-card h4{margin:0 0 0.35rem 0;font-size:1.02rem;color:#f9fafb}
+    .award-card p{margin:0;color:#e5e7eb;font-size:0.92rem}
+    .award-meta{margin-top:0.6rem;font-size:0.88rem;color:#bae6fd;font-weight:600}
+
+    .timeline-wrap{padding:1rem}
+    .timeline-horizontal{display:flex;align-items:flex-start;gap:2.2rem;padding:1rem 0.6rem 1.6rem;position:relative;overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;margin-top:0.6rem}
+    .timeline-horizontal::before{content:"";position:absolute;left:1.2rem;right:1.2rem;top:64px;height:2px;background:linear-gradient(90deg, rgba(255,255,255,0.04), rgba(255,255,255,0.06));z-index:0;border-radius:4px}
+
+    .tl-node{position:relative;z-index:2;min-width:120px;max-width:180px;display:flex;flex-direction:column;align-items:center;text-align:center;scroll-snap-align:center}
+    .tl-node-dot{width:36px;height:36px;border-radius:50%;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));box-shadow:0 8px 18px rgba(0,0,0,0.25);position:relative;margin-bottom:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .22s ease,box-shadow .22s ease}
+    .tl-node-dot::after{content:"";width:18px;height:18px;border-radius:50%;border:4px solid rgba(255,255,255,0.9);position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);box-sizing:border-box}
+    .tl-node-year{margin-top:2px;font-weight:700;color:var(--text);font-size:0.95rem}
+    .tl-node::before{content:"";position:absolute;top:44px;height:18px;width:2px;background:rgba(255,255,255,0.04);border-radius:2px;left:50%;transform:translateX(-50%);z-index:1}
+    .tl-node-content{margin-top:28px;background:transparent;width:100%}
+    .tl-node-content ul{list-style:none;padding:0;margin:0}
+    .tl-node-content li{font-size:0.88rem;color:var(--muted);padding:6px 0;border-bottom:1px dashed rgba(255,255,255,0.02)}
+
+    .tl-node:hover .tl-node-dot,.tl-node:focus-within .tl-node-dot{transform:translateY(-6px) scale(1.04);box-shadow:0 18px 40px rgba(0,0,0,0.32)}
+
+   
+
+    /* timeline detail card (appears when clicking a node) */
+    .timeline-card{
+      margin-top:1rem;padding:1rem;border-radius:12px;background:linear-gradient(180deg,#071226,#020617);box-shadow:0 12px 40px rgba(0,0,0,0.6);border:1px solid rgba(148,163,184,0.06)
+    }
+    .timeline-close{position:absolute;right:10px;top:8px;background:transparent;border:0;color:var(--muted);font-size:1.05rem;cursor:pointer;padding:4px}
+
+    /* responsive: vertical stacked timeline */
+    @media (max-width:720px){
+      .timeline-horizontal{flex-direction:column;gap:1.5rem;padding:0.8rem}
+      .timeline-horizontal::before{left:50%;width:4px;height:calc(100% - 2.4rem);top:1.1rem;transform:translateX(-50%);border-radius:8px}
+      .tl-node{flex-direction:row;gap:1rem;align-items:center;min-width:auto;max-width:unset;text-align:left;width:100%}
+      .tl-node-dot{margin-bottom:0;margin-top:6px}
+      .tl-node::before{display:none}
+      .tl-node-year{margin-top:8px;font-weight:700}
+      .tl-node-content{margin-top:0;padding-top:4px}
+      .tl-node-content li{color:var(--muted)}
+    }
+    /* hide content by default and animate height/opacity */
+.tl-node-content{
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 360ms cubic-bezier(.2,.9,.2,1), opacity 260ms ease, padding 260ms ease;
+  padding: 0 0; /* collapses padding */
+}
+
+/* expanded state — allow content to flow */
+.tl-node.expanded .tl-node-content{
+  max-height: 400px; /* large enough for content; increase if needed */
+  opacity: 1;
+  padding: 10px 0 0 0;
+}
+
+/* make the clickable dot button look like the circle, keep original visual */
+.tl-node-dot{
+  width:36px;height:36px;border-radius:50%;border:0;
+  background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+  box-shadow:0 8px 18px rgba(0,0,0,0.25);
+  position:relative;margin-bottom:8px;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+/* inner white ring remains via pseudo-element */
+.tl-node-dot::after{
+  content:"";width:18px;height:18px;border-radius:50%;border:4px solid rgba(255,255,255,0.92);
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);box-sizing:border-box;
+}
+
+/* active/expanded dot styling */
+.tl-node.expanded .tl-node-dot{
+  transform: translateY(-6px) scale(1.05);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.32);
+  outline: 4px solid rgba(56,189,248,0.12);
+}
+
+/* ensure year label is visible in dark theme */
+.tl-node-year{margin-top:2px;font-weight:700;color:var(--text);font-size:0.95rem}
+
+/* accessible focus for the node as a whole */
+.tl-node:focus{outline: none}
+.tl-node:focus-within .tl-node-dot{box-shadow: 0 16px 36px rgba(56,189,248,0.12)}
+
+/* small screen adjustments keep same expand behavior */
+@media (max-width:720px){
+  .tl-node{flex-direction:row;align-items:center;text-align:left;width:100%}
+  .tl-node-content{padding-left:0.6rem}
+  .tl-node.expanded .tl-node-content{padding-top:0}
+}
+    /* small utility */
+    .kbd{font-family:monospace;font-size:0.85rem;padding:0.08rem 0.3rem;border-radius:6px;background:#020617;border:1px solid rgba(148,163,184,0.2);color:var(--text)}
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header" role="banner" aria-label="Top navigation">
+    <div class="wrap header-inner">
+      <div class="brand" aria-hidden="false">
+        <h1>Tribute — N. R. Narayana Murthy</h1>
+        <p>Founder • Infosys</p>
+      </div>
+
+      <nav role="navigation" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#awards">Awards</a>
+        <a href="#infosys">Infosys</a>
+        <a href="#philanthropy">Philanthropy</a>
+        <a href="#timeline">Timeline</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO: full-screen with pop-in -->
+  <section class="hero" role="region" aria-labelledby="hero-title">
+    <div class="hero-inner" id="heroInner" role="group" aria-label="Introduction card">
+    
+      <p class="who">Visionary entrepreneur • Co-founder of Infosys — architect of India’s global IT export story.</p>
+
+      <div class="quote" aria-label="Quote">
+        “Employees are the crown jewels of any company — respect, empower and make them owners.”
+      </div>
+  </section>
+  <!-- MAIN -->
+  <main class="wrap content" id="main">
+    <!-- About (portrait here) -->
+    <section class="card" id="about" aria-labelledby="about-heading">
+      <h3 id="about-heading">Biography</h3>
+
+      <div class="about-wrap">
+        <div class="bio-portrait" aria-hidden="false">
+          <img src="imag1.avif" alt="N. R. Narayana Murthy portrait">
+        </div>
+
+        <div class="bio-text">
+          <p class="small">
+           Nagavara Ramarao Narayana Murthy (born 20 August 1946) is an Indian billionaire businessman. 
+           He is the founder of Infosys,and was the chairman, chief executive officer (CEO), president, and chief mentor of the company before retiring and becoming chairman emeritus.As of January 2025, his net worth was estimated at US$5.0 billion, according to Forbes.
+            Murthy was born and raised in Shidlaghatta, Karnataka. He first worked at the Indian Institute of Management Ahmedabad, as chief systems programmer, and Patni Computer Systems in Pune, Maharashtra. He founded Infosys in 1981 and was the CEO from 1981 to 2002, as well as the chairman from 2002 to 2011. In 2011, he stepped down from the board and became the chairman emeritus. In June 2013, Murthy was appointed as the executive chairman for a period of five years. Murthy has been listed among the 12 greatest entrepreneurs of our time by Fortune magazine.He has been described as the "father of the Indian IT sector" by Time magazine and CNBC for his contribution to outsourcing in India.In 2005, he co-chaired the World Economic Forum in Davos, Switzerland. Murthy has been honoured with the Padma Vibhushan and Padma Shri awards. Murthy is the father-in-law of Rishi Sunak, who was Prime Minister of the United Kingdom from 2022 to 2024.
+          </p>
+        </div>
+      </div>
+    </section>
+    <div class="two-col">
+      <div>
+        <!-- Awards -->
+        <section class="card" id="awards" aria-labelledby="awards-heading">
+          <h3 id="awards-heading">Awards & recognitions</h3>
+
+          <div class="awards-grid" role="list">
+            <div class="award-card" role="listitem" aria-label="Padma Vibhushan">
+              <div class="ribbon">HONOUR</div>
+              <h4>Padma Vibhushan</h4>
+              <p>One of India’s highest civilian awards (2008) — in recognition of exceptional and distinguished service.</p>
+              <div class="award-meta">Year: 2008</div>
+            </div>
+
+            <div class="award-card" role="listitem" aria-label="Padma Shri">
+              <div class="ribbon">HONOUR</div>
+              <h4>Padma Shri</h4>
+              <p>National recognition for outstanding contributions to Indian industry and economy (2000).</p>
+              <div class="award-meta">Year: 2000</div>
+            </div>
+
+            <div class="award-card" role="listitem" aria-label="Legion of Honour">
+              <div class="ribbon">GLOBAL</div>
+              <h4>Legion of Honour</h4>
+              <p>France's highest decoration, awarded for significant international contributions (2008).</p>
+              <div class="award-meta">Year: 2008</div>
+            </div>
+
+            <div class="award-card" role="listitem" aria-label="Hoover Medal">
+              <div class="ribbon">AWARD</div>
+              <h4>Hoover Medal</h4>
+              <p>Recognises civic and humanitarian achievements of engineers (2012).</p>
+              <div class="award-meta">Year: 2012</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- About Infosys -->
+        <section class="card" id="infosys" aria-labelledby="infosys-heading" style="margin-top:1rem;">
+          <h3 id="infosys-heading">About Infosys</h3>
+          <p class="small">
+            Infosys was founded in 1981 and grew from a small start-up to a global IT services and consulting leader.
+            The company pioneered the Global Delivery Model and placed strong emphasis on corporate governance and employee participation.
+          </p>
+          <ul class="clean">
+            <li><strong>Founded:</strong> 1981</li>
+            <li><strong>Model:</strong> Global Delivery Model (offshore software development)</li>
+            <li><strong>Impact:</strong> Scaled India's IT exports and created many tech jobs worldwide</li>
+          </ul>
+        </section>
+
+        <!-- Philanthropy below Infosys -->
+        <section class="card" id="philanthropy" aria-labelledby="philanthropy-heading" style="margin-top:1rem;">
+          <h3 id="philanthropy-heading">Philanthropy & social service</h3>
+          <p class="small">
+            Murthy and his family, together with the Infosys Foundation, support education, healthcare, rural development and cultural programs across India.
+            Focus areas include scholarships, school infrastructure, medical facilities, disaster relief and community initiatives.
+          </p>
+        </section>
+      </div>
+    </div>
+   <!-- TIMELINE: interactive nodes that expand their highlight on click -->
+<section class="timeline-wrap card" id="timeline" aria-labelledby="timeline-heading">
+  <h3 id="timeline-heading">Timeline & highlights</h3>
+
+  <div class="timeline-horizontal" role="list" aria-label="Timeline">
+    <div class="tl-node" role="listitem" data-year="1946" data-title="Born" data-desc="Born in Karnataka." data-color="#2db7c6" aria-expanded="false" tabindex="0">
+      <button class="tl-node-dot" aria-label="Show highlights for 1946"></button>
+      <div class="tl-node-year">1946</div>
+      <div class="tl-node-content" aria-hidden="true">
+        <ul>
+          <li>Early life in Karnataka</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tl-node" role="listitem" data-year="1981" data-title="Founded Infosys" data-desc="Co-founded Infosys with a small founding team." data-color="#ff9f43" aria-expanded="false" tabindex="0">
+      <button class="tl-node-dot" aria-label="Show highlights for 1981"></button>
+      <div class="tl-node-year">1981</div>
+      <div class="tl-node-content" aria-hidden="true">
+        <ul>
+          <li>Co-founded Infosys</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-node" role="listitem" data-year="1990s" data-title="Global Expansion" data-desc="Led global expansion; Infosys scaled internationally." data-color="#ff6b9a" aria-expanded="false" tabindex="0">
+      <button class="tl-node-dot" aria-label="Show highlights for 1990s"></button>
+      <div class="tl-node-year">1990s–2000s</div>
+      <div class="tl-node-content" aria-hidden="true">
+        <ul>
+          <li>Scaling & exports</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-node" role="listitem" data-year="2000" data-title="Padma Shri" data-desc="Awarded Padma Shri." data-color="#3a8bff" aria-expanded="false" tabindex="0">
+      <button class="tl-node-dot" aria-label="Show highlights for 2000"></button>
+      <div class="tl-node-year">2000</div>
+      <div class="tl-node-content" aria-hidden="true">
+        <ul>
+          <li>Padma Shri</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-node" role="listitem" data-year="2008" data-title="Padma Vibhushan" data-desc="Awarded Padma Vibhushan & Legion of Honour." data-color="#2e8b57" aria-expanded="false" tabindex="0">
+      <button class="tl-node-dot" aria-label="Show highlights for 2008"></button>
+      <div class="tl-node-year">2008</div>
+      <div class="tl-node-content" aria-hidden="true">
+        <ul>
+          <li>Padma Vibhushan & international honours</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>  
+    <footer class="site-footer" style="margin-top:1rem;">
+      <div class="card">
+        <p class="muted">This tribute page is for of N R Narayan Murthy</p>
+    </footer>
+  </main>
+  <script>
+    
+    document.addEventListener('DOMContentLoaded', function(){
+      const heroInner = document.getElementById('heroInner');
+      if(!heroInner) return;
+      // Small delay for buttery effect; respects reduced motion by CSS media query
+      setTimeout(()=> heroInner.classList.add('is-visible'), 120);
+    });
+
+   
+     /* TIMELINE NODE COLORING & INTERACTION*/
+    (function(){
+      const nodes = Array.from(document.querySelectorAll('.tl-node'));
+      const timelineCard = document.getElementById('timelineCard');
+      const cTitle = document.getElementById('timelineCardTitle');
+      const cYear = document.getElementById('timelineCardYear');
+      const cDesc = document.getElementById('timelineCardDesc');
+      const cClose = document.getElementById('timelineClose');
+
+      // Apply colors from data-color to node dots and year labels
+      nodes.forEach(n=>{
+        const color = n.dataset.color;
+        if(!color) return;
+        const dot = n.querySelector('.tl-node-dot');
+        const year = n.querySelector('.tl-node-year');
+
+        // radial tint + subtle highlight
+        dot.style.background = `radial-gradient(circle at 35% 30%, ${hexToRgba(color,0.92)} 0%, rgba(255,255,255,0.03) 36%), linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01))`;
+        // tint the inner ring slightly by overlaying a subtle shadow (keeps the white ring looking good)
+        dot.style.boxShadow = '0 10px 22px rgba(0,0,0,0.32), 0 0 0 6px rgba(255,255,255,0.04) inset';
+        // color the year label to match
+        year.style.color = color;
+      });
+
+      // click handlers to show the timelineCard with details
+      nodes.forEach(n=>{
+        n.addEventListener('click', ()=> showCardFor(n));
+        // keyboard accessibility: Enter/Space triggers
+        n.addEventListener('keydown', (e)=>{
+          if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showCardFor(n); }
+        });
+        // make the node itself focusable for keyboard users
+        n.tabIndex = 0;
+      });
+
+      function showCardFor(n){
+        const title = n.dataset.title || '';
+        const year = n.dataset.year || '';
+        const desc = n.dataset.desc || '';
+        cTitle.textContent = title;
+        cYear.textContent = year;
+        cDesc.textContent = desc;
+        timelineCard.hidden = false;
+        timelineCard.setAttribute('tabindex','-1');
+        timelineCard.focus({preventScroll:true});
+        // highlight active
+        nodes.forEach(x=> x.classList.remove('active'));
+        n.classList.add('active');
+        // scroll node into center for horizontal layouts
+        n.scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'});
+      }
+
+      if(cClose){
+        cClose.addEventListener('click', ()=>{
+          timelineCard.hidden = true;
+          timelineCard.removeAttribute('tabindex');
+          nodes.forEach(x=> x.classList.remove('active'));
+        });
+      }
+
+      function hexToRgba(hex, alpha){
+        let c = hex.replace('#','');
+        if(c.length === 3) c = c.split('').map(x=>x+x).join('');
+        const bigint = parseInt(c, 16);
+        const r = (bigint >> 16) & 255;
+        const g = (bigint >> 8) & 255;
+        const b = bigint & 255;
+        return `rgba(${r},${g},${b},${alpha})`;
+      }
+    })();
+
+    /* Smooth in-page navigation and focus handling*/
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', function(e){
+        const href = this.getAttribute('href');
+        if(!href || href === '#') return;
+        const id = href.slice(1);
+        const target = document.getElementById(id);
+        if(target){
+          e.preventDefault();
+          target.scrollIntoView({behavior:'smooth', block:'start'});
+          target.setAttribute('tabindex','-1');
+          target.focus({preventScroll:true});
+        }
+      });
+    });
+  </script>
+  <script>
+  (function(){
+    const nodes = Array.from(document.querySelectorAll('.tl-node'));
+
+    // colorize nodes from data-color
+    nodes.forEach(n=>{
+      const color = n.dataset.color;
+      const dot = n.querySelector('.tl-node-dot');
+      const year = n.querySelector('.tl-node-year');
+      if(color && dot){
+        dot.style.background = `radial-gradient(circle at 35% 30%, ${hexToRgba(color,0.92)} 0%, rgba(255,255,255,0.03) 36%), linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01))`;
+        year.style.color = color;
+      }
+    });
+
+    function hexToRgba(hex, a){
+      let c = hex.replace('#','');
+      if(c.length === 3) c = c.split('').map(x=>x+x).join('');
+      const n = parseInt(c,16);
+      const r = (n >> 16) & 255;
+      const g = (n >> 8) & 255;
+      const b = n & 255;
+      return `rgba(${r},${g},${b},${a})`;
+    }
+
+    function collapseAll(){
+      nodes.forEach(n=>{
+        n.classList.remove('expanded');
+        n.setAttribute('aria-expanded','false');
+        const content = n.querySelector('.tl-node-content');
+        if(content) content.setAttribute('aria-hidden','true');
+      });
+    }
+
+    function toggleNode(node){
+      const isExpanded = node.classList.contains('expanded');
+      if(isExpanded){
+        node.classList.remove('expanded');
+        node.setAttribute('aria-expanded','false');
+        const content = node.querySelector('.tl-node-content');
+        if(content) content.setAttribute('aria-hidden','true');
+      } else {
+        collapseAll(); // remove if you want multiple open at once
+        node.classList.add('expanded');
+        node.setAttribute('aria-expanded','true');
+        const content = node.querySelector('.tl-node-content');
+        if(content) content.setAttribute('aria-hidden','false');
+        node.scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'});
+      }
+    }
+
+    nodes.forEach(n=>{
+      const dot = n.querySelector('.tl-node-dot');
+      dot && dot.addEventListener('click', (e)=>{
+        e.stopPropagation();
+        toggleNode(n);
+      });
+      n.addEventListener('click', (e)=>{
+        if(e.target.closest('.tl-node-content')) return;
+        toggleNode(n);
+      });
+      n.addEventListener('keydown', (e)=>{
+        if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggleNode(n); }
+        else if(e.key === 'Escape') collapseAll();
+      });
+      n.tabIndex = 0;
+    });
+
+    // start with all collapsed
+    collapseAll();
+  })();
+</script>
+</body>
+</html>
